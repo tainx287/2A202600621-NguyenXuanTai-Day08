@@ -170,8 +170,27 @@ run_dashboard()
 
 ## Kiến Trúc Hệ Thống
 
-```
-[Vẽ diagram kiến trúc ở đây]
+Dưới đây là sơ đồ luồng hoạt động tích hợp của hệ thống RAG v2 cùng với công cụ đánh giá (Evaluation Dashboard):
+
+```mermaid
+graph TD
+    User([User Query]) --> Streamlit[Streamlit UI Dashboard]
+    Streamlit --> RAG[RAG Retrieval Pipeline]
+    RAG --> Semantic[Semantic Search: all-MiniLM-L6-v2]
+    RAG --> Lexical[Lexical Search: BM25]
+    Semantic --> Merge[Rank Merge: RRF]
+    Lexical --> Merge
+    Merge --> Rerank[Reranker: Cross-Encoder/MMR]
+    Rerank --> Threshold{Score > Threshold?}
+    Threshold -- Yes --> Reorder[Document Reordering: bell pattern]
+    Threshold -- No --> PageIndex[PageIndex Vectorless Fallback]
+    PageIndex --> Reorder
+    Reorder --> LLM[GPT-4o-Mini / Local LLM Fallback]
+    LLM --> Response([Response with Citations])
+    
+    Streamlit --> Eval[Evaluation Pipeline]
+    Eval --> Golden[Golden Dataset: 15 QA pairs]
+    Golden --> Metrics[Chỉ số: Faithfulness, Relevance, Recall, Precision]
 ```
 
 ---
@@ -180,24 +199,31 @@ run_dashboard()
 
 | Thành viên | MSSV | Nhiệm vụ | Trạng thái |
 |-----------|------|----------|------------|
-| | | | |
-| | | | |
-| | | | |
-| | | | |
+| Thành viên 1 | 2026xxxx | Triển khai RAG Retrieval & Reranker Pipeline | Hoàn thành |
+| Thành viên 2 | 2026xxxx | Đăng ký & Kết nối PageIndex Vectorless RAG | Hoàn thành |
+| Thành viên 3 | 2026xxxx | Xây dựng bộ dữ liệu chuẩn Golden Dataset & Eval Pipeline | Hoàn thành |
+| Thành viên 4 | 2026xxxx | Phát triển giao diện Streamlit UI Dashboard & Playground | Hoàn thành |
 
 ---
 
 ## Hướng Dẫn Chạy
 
-```bash
-# Cài đặt dependencies
-pip install -r requirements.txt
+1. **Cài đặt các thư viện cần thiết**:
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-# Chạy app
-streamlit run app.py
-# hoặc
-chainlit run app.py
-```
+2. **Cấu hình file môi trường**:
+   Sao chép `.env.example` thành `.env` và điền đầy đủ các API key:
+   ```bash
+   cp .env.example .env
+   ```
+
+3. **Chạy giao diện trực quan Streamlit**:
+   ```bash
+   streamlit run group_project/app.py
+   ```
+   *Lưu ý: Chạy ứng dụng từ thư mục gốc của dự án.*
 
 ---
 

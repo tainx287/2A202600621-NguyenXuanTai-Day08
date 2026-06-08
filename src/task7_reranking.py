@@ -9,7 +9,35 @@ Chọn 1 trong các phương pháp:
 Nếu dùng MMR hoặc RRF, đảm bảo hiểu và giải thích được cơ chế.
 """
 
-from typing import Optional
+import os
+from typing import Optional, List
+import numpy as np
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
+JINA_API_KEY = os.getenv("JINA_API_KEY", "")
+
+_rerank_model = None
+
+def get_rerank_model():
+    global _rerank_model
+    if _rerank_model is None:
+        from sentence_transformers import SentenceTransformer
+        _rerank_model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+    return _rerank_model
+
+
+def cosine_sim(a: list, b: list) -> float:
+    """Tính cosine similarity giữa hai vector."""
+    a_arr = np.array(a)
+    b_arr = np.array(b)
+    dot = np.dot(a_arr, b_arr)
+    norm_a = np.linalg.norm(a_arr)
+    norm_b = np.linalg.norm(b_arr)
+    if norm_a == 0 or norm_b == 0:
+        return 0.0
+    return float(dot / (norm_a * norm_b))
 
 
 def rerank_cross_encoder(
@@ -26,30 +54,57 @@ def rerank_cross_encoder(
     Returns:
         List of top_k candidates, re-scored và sorted by rerank_score descending.
     """
-    # TODO: Implement cross-encoder reranking
-    #
     # Option A: Jina Reranker API
-    # import requests
-    # response = requests.post(
-    #     "https://api.jina.ai/v1/rerank",
-    #     headers={"Authorization": f"Bearer {JINA_API_KEY}"},
-    #     json={
-    #         "model": "jina-reranker-v2-base-multilingual",
-    #         "query": query,
-    #         "documents": [c["content"] for c in candidates],
-    #         "top_n": top_k
-    #     }
-    # )
-    # reranked = response.json()["results"]
-    # return [
-    #     {**candidates[r["index"]], "score": r["relevance_score"]}
-    #     for r in reranked
-    # ]
-    #
-    # Option B: Local model (Qwen3-Reranker)
-    # from transformers import AutoModelForSequenceClassification, AutoTokenizer
-    # ...
-    raise NotImplementedError("Implement rerank_cross_encoder")
+    if JINA_API_KEY and not JINA_API_KEY.startswith("jina_xxx") and JINA_API_KEY != "xxx":
+        try:
+            import requests
+            response = requests.post(
+                "https://api.jina.ai/v1/rerank",
+                headers={"Authorization": f"Bearer {JINA_API_KEY}"},
+                json={
+                    "model": "jina-reranker-v2-base-multilingual",
+                    "query": query,
+                    "documents": [c["content"] for c in candidates],
+                    "top_n": top_k
+                },
+                timeout=10
+            )
+            if response.status_code == 200:
+                reranked = response.json().get("results", [])
+                results = []
+                for r in reranked:
+                    idx = r["index"]
+                    item = candidates[idx].copy()
+                    item["score"] = float(r["relevance_score"])
+                    results.append(item)
+                return results
+        except Exception as e:
+            # Fallback will trigger below
+            pass
+
+    # Option B: Fallback local semantic similarity
+    try:
+        model = get_rerank_model()
+        q_emb = model.encode(query, convert_to_numpy=True)
+        docs_emb = model.encode([c["content"] for c in candidates], convert_to_numpy=True)
+        
+        results = []
+        for idx, c in enumerate(candidates):
+            dot = np.dot(q_emb, docs_emb[idx])
+            norm_q = np.linalg.norm(q_emb)
+            norm_d = np.linalg.norm(docs_emb[idx])
+            score = float(dot / (norm_q * norm_d)) if norm_q > 0 and norm_d > 0 else 0.0
+            
+            item = c.copy()
+            item["score"] = score
+            results.append(item)
+            
+        results.sort(key=lambda x: x["score"], reverse=True)
+        return results[:top_k]
+    except Exception as e:
+        # Final fallback: sort by original score
+        results = sorted(candidates, key=lambda x: x.get("score", 0.0), reverse=True)
+        return results[:top_k]
 
 
 def rerank_mmr(
@@ -72,37 +127,50 @@ def rerank_mmr(
     Returns:
         List of top_k candidates selected by MMR.
     """
-    # TODO: Implement MMR
-    #
-    # selected = []
-    # remaining = list(range(len(candidates)))
-    #
-    # for _ in range(min(top_k, len(candidates))):
-    #     best_idx = None
-    #     best_score = float('-inf')
-    #
-    #     for idx in remaining:
-    #         # Relevance to query
-    #         relevance = cosine_sim(query_embedding, candidates[idx]["embedding"])
-    #
-    #         # Max similarity to already selected
-    #         max_sim_to_selected = 0
-    #         for sel_idx in selected:
-    #             sim = cosine_sim(candidates[idx]["embedding"], candidates[sel_idx]["embedding"])
-    #             max_sim_to_selected = max(max_sim_to_selected, sim)
-    #
-    #         # MMR score
-    #         mmr_score = lambda_param * relevance - (1 - lambda_param) * max_sim_to_selected
-    #
-    #         if mmr_score > best_score:
-    #             best_score = mmr_score
-    #             best_idx = idx
-    #
-    #     selected.append(best_idx)
-    #     remaining.remove(best_idx)
-    #
-    # return [candidates[i] for i in selected]
-    raise NotImplementedError("Implement rerank_mmr")
+    if not candidates:
+        return []
+
+    # Đảm bảo các candidates đều có embedding
+    model = None
+    for c in candidates:
+        if "embedding" not in c or c["embedding"] is None:
+            if model is None:
+                model = get_rerank_model()
+            emb = model.encode(c["content"], convert_to_numpy=True).tolist()
+            c["embedding"] = emb
+
+    selected = []
+    remaining = list(range(len(candidates)))
+
+    for _ in range(min(top_k, len(candidates))):
+        best_idx = None
+        best_score = float('-inf')
+
+        for idx in remaining:
+            # Relevance to query
+            relevance = cosine_sim(query_embedding, candidates[idx]["embedding"])
+
+            # Max similarity to already selected
+            max_sim_to_selected = 0.0
+            for sel_idx in range(len(selected)):
+                sim = cosine_sim(candidates[idx]["embedding"], selected[sel_idx]["embedding"])
+                max_sim_to_selected = max(max_sim_to_selected, sim)
+
+            # MMR score
+            mmr_score = lambda_param * relevance - (1 - lambda_param) * max_sim_to_selected
+
+            if mmr_score > best_score:
+                best_score = mmr_score
+                best_idx = idx
+
+        if best_idx is not None:
+            # Lưu điểm MMR làm score cho candidate
+            item = candidates[best_idx].copy()
+            item["score"] = float(best_score)
+            selected.append(item)
+            remaining.remove(best_idx)
+
+    return selected
 
 
 def rerank_rrf(
@@ -121,33 +189,27 @@ def rerank_rrf(
     Returns:
         List of top_k candidates sorted by RRF score descending.
     """
-    # TODO: Implement RRF
-    #
-    # rrf_scores = {}  # content -> score
-    # content_map = {}  # content -> full dict
-    #
-    # for ranked_list in ranked_lists:
-    #     for rank, item in enumerate(ranked_list, 1):
-    #         key = item["content"]
-    #         rrf_scores[key] = rrf_scores.get(key, 0) + 1 / (k + rank)
-    #         content_map[key] = item
-    #
-    # # Sort by RRF score
-    # sorted_items = sorted(rrf_scores.items(), key=lambda x: x[1], reverse=True)
-    #
-    # results = []
-    # for content, score in sorted_items[:top_k]:
-    #     item = content_map[content].copy()
-    #     item["score"] = score
-    #     results.append(item)
-    #
-    # return results
-    raise NotImplementedError("Implement rerank_rrf")
+    rrf_scores = {}  # content -> score
+    content_map = {}  # content -> full dict
 
+    for ranked_list in ranked_lists:
+        for rank, item in enumerate(ranked_list, 1):
+            key = item["content"]
+            rrf_scores[key] = rrf_scores.get(key, 0.0) + 1.0 / (k + rank)
+            if key not in content_map:
+                content_map[key] = item
 
-# =============================================================================
-# Main rerank interface
-# =============================================================================
+    # Sort by RRF score
+    sorted_items = sorted(rrf_scores.items(), key=lambda x: x[1], reverse=True)
+
+    results = []
+    for content, score in sorted_items[:top_k]:
+        item = content_map[content].copy()
+        item["score"] = float(score)
+        results.append(item)
+
+    return results
+
 
 def rerank(
     query: str,
@@ -170,11 +232,15 @@ def rerank(
     if method == "cross_encoder":
         return rerank_cross_encoder(query, candidates, top_k)
     elif method == "mmr":
-        # Cần query_embedding - embed query trước
-        raise NotImplementedError("Call rerank_mmr with query_embedding")
+        from sentence_transformers import SentenceTransformer
+        model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+        query_embedding = model.encode(query, convert_to_numpy=True).tolist()
+        return rerank_mmr(query_embedding, candidates, top_k)
     elif method == "rrf":
-        # RRF cần nhiều ranked lists - gọi riêng
-        raise NotImplementedError("Call rerank_rrf with ranked_lists")
+        if candidates and isinstance(candidates[0], list):
+            return rerank_rrf(candidates, top_k)
+        else:
+            return rerank_rrf([candidates], top_k)
     else:
         raise ValueError(f"Unknown rerank method: {method}")
 

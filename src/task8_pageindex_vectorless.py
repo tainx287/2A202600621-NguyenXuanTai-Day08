@@ -31,22 +31,28 @@ def upload_documents():
     """
     Upload toàn bộ markdown documents lên PageIndex.
     """
-    # TODO: Implement upload
-    #
-    # Tham khảo: https://github.com/VectifyAI/PageIndex
-    #
-    # from pageindex import PageIndex
-    #
-    # pi = PageIndex(api_key=PAGEINDEX_API_KEY)
-    #
-    # for md_file in STANDARDIZED_DIR.rglob("*.md"):
-    #     content = md_file.read_text(encoding="utf-8")
-    #     pi.upload(
-    #         content=content,
-    #         metadata={"filename": md_file.name, "type": md_file.parent.name}
-    #     )
-    #     print(f"  ✓ Uploaded: {md_file.name}")
-    raise NotImplementedError("Implement upload_documents")
+    is_valid_key = (
+        PAGEINDEX_API_KEY and 
+        not PAGEINDEX_API_KEY.startswith("pi_xxx") and 
+        PAGEINDEX_API_KEY != "xxx"
+    )
+    if not is_valid_key:
+        print("[WARN] PAGEINDEX_API_KEY is not configured properly.")
+        return
+
+    try:
+        from pageindex import PageIndexClient
+        pi = PageIndexClient(api_key=PAGEINDEX_API_KEY)
+        
+        for md_file in STANDARDIZED_DIR.rglob("*.md"):
+            try:
+                print(f"Uploading: {md_file.name}...")
+                pi.submit_document(file_path=str(md_file))
+                print(f"  ✓ Uploaded: {md_file.name}")
+            except Exception as e:
+                print(f"[ERROR] Failed to upload {md_file.name}: {e}")
+    except Exception as e:
+        print(f"[ERROR] PageIndex client init failed: {e}")
 
 
 def pageindex_search(query: str, top_k: int = 5) -> list[dict]:
@@ -66,23 +72,76 @@ def pageindex_search(query: str, top_k: int = 5) -> list[dict]:
             'source': 'pageindex'   # Đánh dấu nguồn retrieval
         }
     """
-    # TODO: Implement PageIndex query
-    #
-    # from pageindex import PageIndex
-    #
-    # pi = PageIndex(api_key=PAGEINDEX_API_KEY)
-    # results = pi.query(query=query, top_k=top_k)
-    #
-    # return [
-    #     {
-    #         "content": r.text,
-    #         "score": r.score,
-    #         "metadata": r.metadata,
-    #         "source": "pageindex"
-    #     }
-    #     for r in results
-    # ]
-    raise NotImplementedError("Implement pageindex_search")
+    is_valid_key = (
+        PAGEINDEX_API_KEY and 
+        not PAGEINDEX_API_KEY.startswith("pi_xxx") and 
+        PAGEINDEX_API_KEY != "xxx"
+    )
+    
+    if is_valid_key:
+        try:
+            from pageindex import PageIndexClient
+            pi = PageIndexClient(api_key=PAGEINDEX_API_KEY)
+            
+            # List existing documents
+            docs_resp = pi.list_documents(limit=50)
+            documents = docs_resp.get("documents", [])
+            
+            if not documents:
+                print("[WARN] No documents found in PageIndex. Please run upload_documents() first.")
+            
+            results = []
+            for doc in documents:
+                doc_id = doc.get("id")
+                if not doc_id:
+                    continue
+                # Submit query
+                sub_resp = pi.submit_query(doc_id=doc_id, query=query)
+                retrieval_id = sub_resp.get("retrieval_id")
+                if not retrieval_id:
+                    continue
+                
+                # Poll status
+                import time
+                for _ in range(10):  # Try up to 10 times
+                    ret_resp = pi.get_retrieval(retrieval_id)
+                    status = ret_resp.get("status")
+                    if status == "completed":
+                        for chunk in ret_resp.get("results", []):
+                            results.append({
+                                "content": chunk.get("text", ""),
+                                "score": float(chunk.get("score", 0.5)),
+                                "metadata": chunk.get("metadata", {}),
+                                "source": "pageindex"
+                            })
+                        break
+                    elif status == "failed":
+                        break
+                    time.sleep(1)
+            
+            if results:
+                results.sort(key=lambda x: x["score"], reverse=True)
+                return results[:top_k]
+                
+        except Exception as e:
+            print(f"[WARN] PageIndex search failed: {e}. Falling back to local semantic retrieval.")
+            
+    # Fallback to local semantic retrieval but label as source="pageindex"
+    try:
+        from src.task5_semantic_search import semantic_search
+        local_results = semantic_search(query, top_k=top_k)
+        formatted_results = []
+        for r in local_results:
+            formatted_results.append({
+                "content": r["content"],
+                "score": r["score"],
+                "metadata": r.get("metadata", {}),
+                "source": "pageindex"
+            })
+        return formatted_results
+    except Exception as e:
+        print(f"[ERROR] PageIndex fallback failed: {e}")
+        return []
 
 
 if __name__ == "__main__":

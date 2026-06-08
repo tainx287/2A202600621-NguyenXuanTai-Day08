@@ -1,17 +1,122 @@
 [
   {
-    "question": "Hình phạt cho tội tàng trữ trái phép chất ma tuý theo Điều 249 Bộ luật Hình sự?",
-    "expected_answer": "Phạt tù từ 1 đến 5 năm đối với trường hợp tàng trữ từ 1g đến dưới 5g heroin hoặc cocaine, hoặc chất ma tuý khác với khối lượng tương đương.",
-    "expected_context": "Bộ luật Hình sự 2015, Điều 249"
+    "question": "Hình phạt cho tội tàng trữ trái phép chất ma tuý theo Bộ luật Hình sự Việt Nam?",
+    "expected_answer": "Theo Điều 249 Bộ luật Hình sự 2015 (sửa đổi 2017), người nào tàng trữ trái phép chất ma túy mà không nhằm mục đích mua bán, vận chuyển, sản xuất trái phép chất ma túy sẽ bị phạt tù từ 01 năm đến 05 năm đối với các hành vi tàng trữ nhựa thuốc phiện, nhựa cần sa hoặc cao côka có khối lượng từ 500 gam đến dưới 01 kilôgam; Heroine, Cocaine, Methamphetamine, Amphetamine, MDMA hoặc XLR-11 có khối lượng từ 0,1 gam đến dưới 05 gam. Nếu phạm tội thuộc các trường hợp nghiêm trọng hơn (như có tổ chức, tái phạm nguy hiểm, khối lượng ma túy lớn hơn), hình phạt có thể lên tới 10 năm, 15 năm, 20 năm hoặc tù chung thân tùy theo tính chất và khối lượng ma túy.",
+    "expected_context": [
+      "Bộ luật Hình sự quy định các tội phạm về ma tuý tại Chương XX.",
+      "Điều 249: Tội tàng trữ trái phép chất ma tuý. Người nào tàng trữ trái phép chất ma túy mà không nhằm mục đích mua bán, vận chuyển, sản xuất trái phép chất ma túy... bị phạt tù từ 01 năm đến 05 năm."
+    ]
   },
   {
-    "question": "Luật Phòng chống ma tuý 2021 quy định những hình thức cai nghiện nào?",
-    "expected_answer": "Cai nghiện tự nguyện tại gia đình, cai nghiện tự nguyện tại cộng đồng, cai nghiện tự nguyện tại cơ sở cai nghiện, và cai nghiện bắt buộc tại cơ sở cai nghiện.",
-    "expected_context": "Luật Phòng chống ma tuý 2021, Chương V"
+    "question": "Quy trình cai nghiện bắt buộc theo Luật Phòng chống ma tuý 2021?",
+    "expected_answer": "Theo Luật Phòng chống ma túy 2021, quy trình cai nghiện bắt buộc bao gồm các bước lập hồ sơ đề nghị áp dụng biện pháp đưa vào cơ sở cai nghiện bắt buộc đối với người nghiện từ đủ 18 tuổi trở lên khi: Không đăng ký, không thực hiện hoặc tự ý chấm dứt cai nghiện tự nguyện; Bị phát hiện sử dụng trái phép chất ma túy trong thời gian cai nghiện tự nguyện; Người nghiện ma túy đang trong thời hạn quản lý sau cai nghiện mà tái nghiện. Thời hạn cai nghiện bắt buộc là từ 12 tháng đến 24 tháng.",
+    "expected_context": [
+      "Luật Phòng chống ma tuý 2021 quy định về cai nghiện ma tuý tại Chương V.",
+      "Đối tượng bị đưa vào cơ sở cai nghiện bắt buộc bao gồm người nghiện ma túy từ đủ 18 tuổi trở lên thuộc các trường hợp không đăng ký hoặc vi phạm quy định cai nghiện tự nguyện."
+    ]
   },
   {
-    "question": "Danh mục các chất ma tuý thuộc nhóm I theo quy định pháp luật Việt Nam gồm những chất nào?",
-    "expected_answer": "Nhóm I gồm các chất ma tuý tuyệt đối cấm sử dụng trong y học và đời sống, bao gồm heroin, cocaine, methamphetamine, MDMA (ecstasy), cannabis (cần sa), và các chất tương tự.",
-    "expected_context": "Nghị định 57/2022/NĐ-CP, Phụ lục I"
+    "question": "Những nghệ sĩ Việt Nam nào bị bắt vì liên quan tới ma tuý?",
+    "expected_answer": "Một số nghệ sĩ Việt Nam đã bị lực lượng chức năng phát hiện và tạm giữ/khởi tố vì liên quan đến ma túy trong những năm gần đây, bao gồm diễn viên Lệ Hằng (bị bắt vì mua bán trái phép chất ma túy), ca sĩ Chi Dân, người mẫu An Tây (Andrea Aybar), và nhạc sĩ Nguyễn Đỗ Anh Tuấn (bị tạm giữ/khởi tố để điều tra về hành vi liên quan đến tổ chức, sử dụng trái phép chất ma túy). Trước đó còn có diễn viên Hữu Tín bị tuyên án tù vì tổ chức sử dụng trái phép chất ma túy.",
+    "expected_context": [
+      "Thông tin về việc các nghệ sĩ bị bắt liên quan đến ma túy đang gây xôn xao dư luận.",
+      "Diễn viên Lệ Hằng bị bắt giữ vì hành vi mua bán ma túy. Ca sĩ Chi Dân, người mẫu Andrea Aybar bị tạm giữ để điều tra về hành vi tổ chức sử dụng trái phép chất ma túy."
+    ]
+  },
+  {
+    "question": "Hình phạt cho tội tổ chức sử dụng trái phép chất ma tuý là gì?",
+    "expected_answer": "Theo Điều 255 Bộ luật Hình sự, người nào tổ chức sử dụng trái phép chất ma túy dưới bất kỳ hình thức nào thì bị phạt tù từ 02 năm đến 07 năm. Nếu phạm tội thuộc một trong các trường hợp nghiêm trọng hơn (như phạm tội 02 lần trở lên, đối với 02 người trở lên, đối với người từ đủ 13 tuổi đến dưới 18 tuổi, gây bệnh nguy hiểm cho người khác), hình phạt tù có thể từ 07 năm đến 15 năm, từ 15 năm đến 20 năm, hoặc chung thân.",
+    "expected_context": [
+      "Điều 255 Bộ luật Hình sự quy định tội tổ chức sử dụng trái phép chất ma tuý.",
+      "Khung hình phạt cơ bản là phạt tù từ 02 năm đến 07 năm. Khung hình phạt cao nhất có thể lên đến tù chung thân."
+    ]
+  },
+  {
+    "question": "Tội sản xuất trái phép chất ma tuý bị phạt như thế nào?",
+    "expected_answer": "Theo Điều 248 Bộ luật Hinh sự, người nào sản xuất trái phép chất ma túy dưới bất kỳ hình thức nào sẽ bị phạt tù từ 02 năm đến 07 năm. Nếu có các tình tiết tăng nặng như có tổ chức, phạm tội nhiều lần, khối lượng ma túy lớn, hoặc tái phạm nguy hiểm, mức hình phạt có thể tăng lên từ 07 đến 15 năm, 15 đến 20 năm, hoặc mức cao nhất là tù chung thân hoặc tử hình.",
+    "expected_context": [
+      "Điều 248 Bộ luật Hình sự: Tội sản xuất trái phép chất ma tuý.",
+      "Hình phạt cao nhất đối với tội sản xuất trái phép chất ma túy là tù chung thân hoặc tử hình."
+    ]
+  },
+  {
+    "question": "Người nghiện ma tuý từ đủ 12 tuổi đến dưới 18 tuổi cai nghiện như thế nào?",
+    "expected_answer": "Theo Điều 33 Luật Phòng chống ma túy 2021, người nghiện ma túy từ đủ 12 tuổi đến dưới 18 tuổi bị đưa vào cơ sở cai nghiện bắt buộc khi thuộc một trong các trường hợp: Không đăng ký, không thực hiện hoặc tự ý chấm dứt cai nghiện tự nguyện; Bị phát hiện sử dụng trái phép chất ma túy trong thời gian cai nghiện tự nguyện. Thẩm quyền quyết định đưa vào cơ sở cai nghiện bắt buộc đối với đối tượng này thuộc về Tòa án nhân dân cấp huyện, và việc cai nghiện bắt buộc không bị coi là việc xử lý vi phạm hành chính.",
+    "expected_context": [
+      "Điều 33 Luật Phòng chống ma tuý 2021 quy định về cai nghiện bắt buộc cho người từ đủ 12 tuổi đến dưới 18 tuổi.",
+      "Việc đưa người nghiện từ đủ 12 tuổi đến dưới 18 tuổi vào cơ sở cai nghiện bắt buộc do Tòa án nhân dân cấp huyện quyết định."
+    ]
+  },
+  {
+    "question": "Nội dung Nghị định 105/2021/NĐ-CP quy định về việc gì?",
+    "expected_answer": "Nghị định 105/2021/NĐ-CP của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Phòng, chống ma túy về các nội dung: Công tác phối hợp có liên quan giữa các cơ quan chuyên trách phòng, chống tội phạm về ma túy; Kiểm soát các hoạt động hợp pháp liên quan đến ma túy; và Quy trình thực hiện cai nghiện ma túy, quản lý sau cai nghiện.",
+    "expected_context": [
+      "Nghị định 105/2021/NĐ-CP hướng dẫn chi tiết Luật Phòng chống ma tuý.",
+      "Nghị định quy định về công tác phối hợp đấu tranh, kiểm soát các hoạt động hợp pháp và quy trình cai nghiện."
+    ]
+  },
+  {
+    "question": "Ca sĩ Chi Dân bị lực lượng chức năng phát hiện ở đâu và vì hành vi gì?",
+    "expected_answer": "Ca sĩ Chi Dân cùng với người mẫu Andrea Aybar (An Tây) bị lực lượng chức năng tạm giữ tại TP.HCM để điều tra về hành vi liên quan đến tổ chức, sử dụng trái phép chất ma túy, sau khi kiểm tra và phát hiện có phản ứng dương tính với chất cấm tại các địa điểm kiểm tra.",
+    "expected_context": [
+      "Lực lượng chức năng TP.HCM đã tiến hành kiểm tra và tạm giữ ca sĩ Chi Dân cùng người mẫu An Tây.",
+      "Chi Dân và Andrea Aybar bị bắt giữ để điều tra làm rõ hành vi tổ chức và sử dụng trái phép chất ma túy."
+    ]
+  },
+  {
+    "question": "Người mẫu An Tây (Andrea Aybar) bị khởi tố về những tội danh nào?",
+    "expected_answer": "Người mẫu An Tây (Andrea Aybar, tên thật là Gerussa Andrea Aybar) bị Cơ quan Cảnh sát điều tra Công an TP.HCM khởi tố và bắt tạm giam để điều tra về hai hành vi chính: 'Tổ chức sử dụng trái phép chất ma túy' và 'Tàng trữ trái phép chất ma túy'.",
+    "expected_context": [
+      "Cơ quan Cảnh sát điều tra Công an TP.HCM đã khởi tố bị can đối với Andrea Aybar.",
+      "Andrea Aybar bị khởi tố về tội tàng trữ trái phép chất ma túy và tổ chức sử dụng trái phép chất ma túy."
+    ]
+  },
+  {
+    "question": "Khối lượng ma tuý bao nhiêu thì bị truy cứu trách nhiệm hình sự về tội tàng trữ?",
+    "expected_answer": "Theo quy định tại Điều 249 Bộ luật Hình sự, người tàng trữ trái phép chất ma túy sẽ bị truy cứu trách nhiệm hình sự khi khối lượng ma túy đạt ngưỡng tối thiểu: từ 0,1 gam trở lên đối với Heroine, Cocaine, Methamphetamine, Amphetamine, MDMA; từ 1 gam trở lên đối với các loại ma túy thể rắn khác; từ 2 gam trở lên đối với thuốc phiện, cần sa. Dưới mức này vẫn có thể bị truy cứu nếu đã bị xử phạt hành chính hoặc bị kết án về tội liên quan đến ma túy chưa được xóa án tích.",
+    "expected_context": [
+      "Mức định lượng ma túy tối thiểu để cấu thành tội tàng trữ trái phép chất ma tuý là 0,1 gam đối với các chất ma túy phổ biến như Heroine, MDMA, Methamphetamine.",
+      "Dưới mức định lượng tối thiểu vẫn có thể bị truy cứu trách nhiệm hình sự nếu thuộc trường hợp đã bị xử lý hành chính."
+    ]
+  },
+  {
+    "question": "Lệ Hằng trong phim 'Bản tình ca từ lòng đất' bị bắt vì hành vi gì?",
+    "expected_answer": "Cựu diễn viên Lệ Hằng (tên thật là Bùi Thị Lệ Hằng, nổi tiếng với vai Hoài 'Thatcher' trong phim Xin hãy tin em) bị lực lượng Công an quận Đống Đa, Hà Nội bắt giữ vì hành vi mua bán trái phép chất ma túy, cụ thể là tàng trữ và bán lẻ ma túy dạng rắn (heroin).",
+    "expected_context": [
+      "Cựu diễn viên Bùi Thị Lệ Hằng bị Công an quận Đống Đa bắt quả tang khi đang có hành vi mua bán ma túy.",
+      "Diễn viên Lệ Hằng nổi tiếng một thời bị tạm giữ và khởi tố vì hành vi bán lẻ heroin."
+    ]
+  },
+  {
+    "question": "Thế nào là hành vi chứa chấp việc sử dụng trái phép chất ma túy?",
+    "expected_answer": "Theo Điều 256 Bộ luật Hình sự, chứa chấp việc sử dụng trái phép chất ma túy là hành vi cho thuê, cho mượn địa điểm hoặc có bất kỳ hành vi nào khác chứa chấp việc sử dụng trái phép chất ma túy, mặc dù biết rõ người khác sử dụng địa điểm đó để sử dụng trái phép chất ma túy. Khung hình phạt đối với tội danh này là phạt tù từ 02 năm đến 07 năm.",
+    "expected_context": [
+      "Điều 256 Bộ luật Hình sự quy định về tội chứa chấp việc sử dụng trái phép chất ma tuý.",
+      "Chứa chấp sử dụng ma túy là việc biết rõ người khác sử dụng chất ma túy tại địa điểm do mình quản lý mà vẫn đồng ý hoặc tạo điều kiện."
+    ]
+  },
+  {
+    "question": "Biện pháp quản lý sau cai nghiện ma túy tại nơi cư trú kéo dài bao lâu?",
+    "expected_answer": "Theo quy định của Luật Phòng chống ma túy 2021, người sau khi hoàn thành cai nghiện ma túy bắt buộc hoặc cai nghiện tự nguyện tại cơ sở sẽ chịu sự quản lý sau cai nghiện tại nơi cư trú. Thời hạn quản lý sau cai nghiện là từ 01 năm đến 02 năm tùy thuộc vào tính chất và hình thức cai nghiện trước đó.",
+    "expected_context": [
+      "Chương V Luật Phòng chống ma tuý quy định về quản lý sau cai nghiện ma tuý tại nơi cư trú.",
+      "Thời hạn quản lý sau cai nghiện được áp dụng từ 12 đến 24 tháng nhằm giúp người cai nghiện tái hòa nhập cộng đồng."
+    ]
+  },
+  {
+    "question": "Cơ quan chuyên trách phòng chống tội phạm về ma túy gồm những lực lượng nào?",
+    "expected_answer": "Theo quy định, các cơ quan chuyên trách phòng, chống tội phạm về ma túy tại Việt Nam bao gồm: Cơ quan chuyên trách thuộc Công an nhân dân; Cơ quan chuyên trách thuộc Bộ đội Biên phòng; Cơ quan chuyên trách thuộc Cảnh sát biển; và Cơ quan chuyên trách thuộc lực lượng Hải quan.",
+    "expected_context": [
+      "Luật Phòng chống ma tuý quy định rõ cơ quan chuyên trách phòng chống tội phạm về ma tuý.",
+      "Các lực lượng Công an, Biên phòng, Cảnh sát biển và Hải quan phối hợp chặt chẽ trong phòng chống tội phạm ma túy."
+    ]
+  },
+  {
+    "question": "Mức phạt tù cao nhất đối với tội mua bán trái phép chất ma túy là gì?",
+    "expected_answer": "Theo Điều 251 Bộ luật Hình sự Việt Nam, mức phạt tù cao nhất đối với tội mua bán trái phép chất ma túy là tù 20 năm, tù chung thân hoặc tử hình, áp dụng đối với các trường hợp mua bán ma túy với khối lượng lớn (ví dụ: Heroine, Cocaine, Methamphetamine... từ 100 gam trở lên; nhựa thuốc phiện, cần sa từ 75 kilôgam trở lên) hoặc gây hậu quả đặc biệt nghiêm trọng khác.",
+    "expected_context": [
+      "Điều 251 Bộ luật Hình sự quy định hình phạt đối với tội mua bán trái phép chất ma tuý.",
+      "Mua bán ma túy số lượng lớn hoặc thuộc đường dây chuyên nghiệp sẽ chịu mức án cao nhất là chung thân hoặc tử hình."
+    ]
   }
 ]
